@@ -1,0 +1,39 @@
+
+name: First GitHub Actions CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Basic Application Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Display repository information
+        run: |
+          echo "GitHub Actions started"
+          echo "Checking application files"
+
+      - name: Verify application file
+        run: |
+          test -f app.txt
+          cat app.txt
+
+      - name: Verify login file
+        run: |
+          test -f login.txt
+          cat login.txt
+
+      - name: Build completed
+        run: echo "CI pipeline completed successfully"
+
